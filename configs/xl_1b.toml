@@ -1,0 +1,14 @@
+# 0.97B parameters (28 x 1664, 26 heads): the XL size of the scaling plan. Settings as musicar-L; the batch was not
+# tuned at this size (the scaling study ran 65,536 notes per step). Plan the length with train_notes: 2.5 passes
+# over 8.84B unique notes = 22e9. Check the speed first: cloud/preflight.py runs a short benchmark.
+#   torchrun --standalone --nproc_per_node=8 train.py configs/xl_1b.toml
+
+run_name = "xl_1b"
+train_data = ["data/stores/mydata_train"]
+size = "xl"
+block_size = 2048
+batch_notes = 65536
+learning_rate = 1e-3
+warmup_iters = 1000
+train_notes = 22e9
+eval_every = 2000

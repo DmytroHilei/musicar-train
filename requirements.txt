@@ -1,0 +1,14 @@
+# Training environment. Install (CUDA 13.0 wheels; the host needs an NVIDIA driver >= 580):
+#   uv venv --python 3.12 .venv
+#   uv pip install --python .venv/bin/python -r requirements.txt \
+#       --extra-index-url https://download.pytorch.org/whl/cu130 --index-strategy unsafe-best-match
+# requirements-lock.txt pins every package of the tested environment (cloud/setup.sh installs that one).
+torch==2.14.0
+torchao==0.18.0         # fp8 training and 8-bit AdamW (optional at run time: off when missing)
+numpy
+pretty_midi
+mido
+huggingface_hub
+safetensors
+wandb                  # optional: wandb = true in the config
+pytest                 # tests/

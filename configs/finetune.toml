@@ -1,0 +1,13 @@
+# Fine-tune a released model (or any run of yours) on new data: the checkpoint's architecture and weights, a fresh
+# optimizer. A piano-only checkpoint fine-tuned on multi-instrument data gets an instrument head (starting with no
+# effect). The LR is a starting point, not tuned: lower it if the validation loss rises in the first evaluations.
+#   python train.py configs/finetune.toml train_data='["data/stores/mydata_train"]'
+
+run_name = "finetune"
+init_from = "finetune"
+init_ckpt = "musicar-L"     # musicar-L / musicar-S / musicar-S-piano (Hugging Face), user/repo, a run dir or file
+train_data = ["data/stores/mydata_train"]
+block_size = 2048
+learning_rate = 3e-4
+warmup_iters = 100
+epochs = 2.0

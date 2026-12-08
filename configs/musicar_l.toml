@@ -1,0 +1,17 @@
+# The musicar-L recipe: 464M parameters (28 x 1152, 18 heads), 2048-note context, multi-instrument with instrument and
+# density conditions, 65,536 notes per step, LR 1e-3 with 1,000 warmup steps and a WSD schedule (the last 20% decays to
+# 0), weight decay 0.1, transpositions of -5..+5 semitones. musicar-L itself was trained with plain Muon
+# (optimizer = "muon"); NorMuon is this repo's default. Its data mix was GigaMIDI 0.4, Aria-MIDI 0.3, Discover 0.3:
+#   train_data = ["data/stores/gigamidi_train", "data/stores/aria_train", "data/stores/discover_train"]
+#   train_weights = [0.4, 0.3, 0.3]
+
+run_name = "musicar_l"
+train_data = ["data/stores/mydata_train"]
+size = "musicar_l"
+block_size = 2048
+batch_notes = 65536
+learning_rate = 1e-3
+warmup_iters = 1000
+weight_decay = 0.1
+train_notes = 8e9          # notes to train on; or epochs = ... (passes over the data)
+eval_every = 2000

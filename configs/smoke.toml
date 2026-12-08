@@ -1,0 +1,16 @@
+# Smoke test: a 6M model for 100 steps on MAESTRO (a few minutes on one GPU; works on the CPU too, slowly).
+# Checks the whole path: data, model, optimizer, evaluation, checkpoints, resume, the end sample.
+#   python prepare.py <maestro-v3.0.0 folder or zip> --out data/stores/maestro
+#   python train.py configs/smoke.toml
+
+run_name = "smoke"
+train_data = ["data/stores/maestro_train"]
+size = "tiny"
+block_size = 512
+batch_notes = 8192        # 16 windows of 512 notes per step
+max_iters = 100
+warmup_iters = 10
+eval_every = 25
+eval_windows = 64
+ckpt_every_min = 5
+num_workers = 2

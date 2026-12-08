@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/
+runs/
+exports/
+wandb/
+cloud/secrets.env
+*.mid
+*.mp3

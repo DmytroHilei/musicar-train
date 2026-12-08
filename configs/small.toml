@@ -1,0 +1,10 @@
+# A proof run: 108M parameters (the scaling study's 14 x 768) for one pass over your data.
+# Change train_data to your stores (prepare.py); everything else can stay.
+#   python train.py configs/small.toml
+#   torchrun --standalone --nproc_per_node=8 train.py configs/small.toml
+
+run_name = "small"
+train_data = ["data/stores/mydata_train"]   # val_data defaults to data/stores/mydata_validation
+size = "small"
+block_size = 2048
+epochs = 1.0
